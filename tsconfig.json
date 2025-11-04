@@ -1,0 +1,56 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2022",                          // Modern JS features
+    "lib": ["ES2022"],                           // Standard library to include
+    
+    /* Modules */
+    "module": "ES2022",                          // Use ESM modules
+    "moduleResolution": "node",                  // Resolve modules like Node.js
+    "rootDir": "./src",                          // Source files location
+    "resolveJsonModule": true,                   // Import JSON files
+    
+    /* Emit */
+    "outDir": "./dist",                          // Output directory
+    "declaration": true,                         // Generate .d.ts files
+    "declarationMap": true,                      // Source maps for declarations
+    "sourceMap": true,                           // Generate .map files for debugging
+    "removeComments": true,                      // Remove comments in output
+    "noEmit": false,                             // Actually emit files (false = emit)
+    "importHelpers": true,                       // Import helper functions from tslib          // Allow importing .ts files with extensions
+    
+    /* Interop Constraints */
+    "esModuleInterop": true,                     // Better CommonJS/ESM interop
+    "allowSyntheticDefaultImports": true,        // Allow default imports from modules
+    "forceConsistentCasingInFileNames": true,    // Enforce case sensitivity
+    "isolatedModules": true,                     // Each file can be transpiled separately
+    
+    /* Type Checking */
+    "strict": true,                              // Enable all strict checks
+    "noImplicitAny": true,                       // Error on 'any' type
+    "strictNullChecks": true,                    // Strict null checking
+    "strictFunctionTypes": true,                 // Strict function types
+    "strictBindCallApply": true,                 // Strict bind/call/apply
+    "strictPropertyInitialization": true,        // Class properties must be initialized
+    "noImplicitThis": true,                      // Error on implicit 'this'
+    "alwaysStrict": true,                        // Parse in strict mode
+    "noUnusedLocals": true,                      // Error on unused local variables
+    "noUnusedParameters": true,                  // Error on unused parameters
+    "noImplicitReturns": true,                   // Error when not all paths return
+    "noFallthroughCasesInSwitch": true,         // Error on fallthrough cases
+    "noUncheckedIndexedAccess": true,           // Stricter index signature checks
+    
+    /* Completeness */
+    "skipLibCheck": true                         // Skip type checking of .d.ts files
+  },
+  "include": [
+    "src/**/*",
+    "types"                                 // Include all files in src
+  ],
+  "exclude": [
+    "node_modules",                              // Exclude node_modules
+    "dist",                                      // Exclude output directory
+    "**/*.spec.ts",                             // Exclude test files
+    "**/*.test.ts"
+  ]
+}
