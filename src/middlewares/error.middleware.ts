@@ -9,12 +9,14 @@ export class AppError extends Error {
   constructor(
     statusCode: number,
     message: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     details?: any,
     isOperational = true
   ) {
     super(message);
     this.statusCode = statusCode;
     this.isOperational = isOperational;
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     this.details = details;
     Object.setPrototypeOf(this, AppError.prototype);
   }
