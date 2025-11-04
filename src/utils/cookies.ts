@@ -1,5 +1,5 @@
 import type { Request, Response, CookieOptions } from "express";
-import { NODE_ENV } from "../config/env.js";
+import { COOKIE_DOMAIN, NODE_ENV } from "../config/env.js";
 
 export const cookies = {
   /**
@@ -7,10 +7,11 @@ export const cookies = {
    */
   getOptions: (): CookieOptions => ({
     httpOnly: true,
-    secure: NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-    path: "/", // Ensure cookie is available across all routes
+    secure: NODE_ENV === "production", // HTTPS only in prod
+    sameSite: "strict",
+    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    domain: COOKIE_DOMAIN,
+    path: "/",
   }),
 
   /**

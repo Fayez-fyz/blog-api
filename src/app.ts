@@ -1,49 +1,46 @@
 import express from "express";
-import type { Response, Request } from "express";
 import helmet from "helmet";
-import morgan from "morgan";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import logger from "./config/logger.js";
-import authRoutes from "./routes/auth.route.js";
+import routes from "./routes/index.js";
+import { errorHandler } from "./middlewares/error.middleware.js";
+import { requestLogger } from "./middlewares/requestLogger.middleware.js";
+import { env } from "./config/env.js";
+
 const app = express();
 
-// Enable CORS for all origins
+// Security middleware
 app.use(
-  cors({
-    origin: "*",
-  })
-);
-
-// Use Helmet for setting security-related HTTP headers
-app.use(helmet());
-
-// Use Morgan for logging HTTP requests
-app.use(morgan("dev"));
-
-// Middleware to parse JSON bodies
-app.use(express.json());
-
-// Middleware to parse URL-encoded bodies
-app.use(express.urlencoded({ extended: true }));
-
-// Custom Morgan format to integrate with Winston logger
-app.use(
-  morgan("combined", {
-    stream: {
-      write: message => logger.info(message.trim()),
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        scriptSrc: ["'self'"],
+        imgSrc: ["'self'", "data:", "https:"],
+      },
     },
   })
 );
 
-// Middleware to parse cookies
+app.use(
+  cors({
+    origin: env.ALLOWED_ORIGINS.split(","),
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  })
+);
+
+// Body parsing & sanitization
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
 
-app.get("/", (_req: Request, res: Response) => {
-  res.send("Hello, World!");
-});
+// Custom middleware
+app.use(requestLogger);
 
-app.get("/health", (_req: Request, res: Response) => {
+// Health check
+app.get("/health", (_req, res) => {
   res.status(200).json({
     status: "OK",
     timestamp: new Date().toISOString(),
@@ -51,10 +48,10 @@ app.get("/health", (_req: Request, res: Response) => {
   });
 });
 
-app.get("/api", (_req: Request, res: Response) => {
-  res.status(200).json({ message: "API is working!" });
-});
+// API routes
+app.use("/api/v1", routes);
 
-app.use("/api/auth", authRoutes);
+// Error handling (must be last)
+app.use(errorHandler);
 
 export default app;

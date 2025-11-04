@@ -61,7 +61,7 @@ export const createUser = async (data: SignUpInput): Promise<User> => {
         name,
         email,
         password: hashedPassword,
-        role: role || "user",
+        role,
       })
       .returning();
 

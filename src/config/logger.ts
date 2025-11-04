@@ -2,7 +2,7 @@ import winston from "winston";
 import { LOG_LEVEL } from "./env.js";
 
 const logger = winston.createLogger({
-  level: LOG_LEVEL ?? "info",
+  level: LOG_LEVEL,
   format: winston.format.combine(
     winston.format.timestamp(),
     winston.format.errors({ stack: true }),
