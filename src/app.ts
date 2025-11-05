@@ -39,6 +39,14 @@ app.use(cookieParser());
 // Custom middleware
 app.use(requestLogger);
 
+// Root route
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    status: "API is running",
+    version: "1.0.0",
+  });
+});
+
 // Health check
 app.get("/health", (_req, res) => {
   res.status(200).json({
